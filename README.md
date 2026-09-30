@@ -157,13 +157,6 @@ Agenda/
 └── README.md
 ```
 
-## Antes de publicar
+## Autor
 
-A configuração atual é voltada para desenvolvimento e portfólio. Antes de colocar em produção:
-
-- use variáveis de ambiente para segredos;
-- altere o segredo JWT;
-- altere a senha do PostgreSQL;
-- remova ou troque as contas de demonstração;
-- substitua `EnsureCreatedAsync()` por migrations versionadas do Entity Framework;
-- configure HTTPS e logs no ambiente de hospedagem.
+- Erick Souza
