@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div>
+        <h1>Agenda</h1>
+        <p>Sistema de agendamento de serviços</p>
+    </div>
+
+    <button
+        id="btn-sair"
+        class="btn btn-danger hidden"
+        type="button"
+    >
+        Sair
+    </button>
+</header>
+
+<main class="container">
+
+    <section
+        id="auth-area"
+        class="auth-grid"
+    >
+        <div class="auth-hero">
+            <span class="eyebrow">Sistema de agendamento</span>
+            <h2>Agenda</h2>
+            <p>Organize serviços, profissionais e horários em uma interface simples e profissional.</p>
+
+        </div>
+        <div class="panel">
+            <h2>Entrar</h2>
+
+            <form id="form-login">
+                <label>
+                    E-mail
+                    <input
+                        id="login-email"
+                        type="email"
+                        required
+                    >
+                </label>
+
+                <label>
+                    Senha
+                    <input
+                        id="login-senha"
+                        type="password"
+                        required
+                    >
+                </label>
+
+                <button
+                    class="btn btn-primary"
+                    type="submit"
+                >
+                    Entrar
+                </button>
+            </form>
+        </div>
+
+        <div class="panel">
+            <h2>Criar conta</h2>
+
+            <form id="form-register">
+                <label>
+                    Nome
+                    <input
+                        id="register-nome"
+                        type="text"
+                        required
+                    >
+                </label>
+
+                <label>
+                    E-mail
+                    <input
+                        id="register-email"
+                        type="email"
+                        required
+                    >
+                </label>
+
+                <label>
+                    Senha
+                    <input
+                        id="register-senha"
+                        type="password"
+                        minlength="8"
+                        required
+                    >
+                </label>
+
+                <button
+                    class="btn btn-secondary"
+                    type="submit"
+                >
+                    Criar conta
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <section
+        id="app-area"
+        class="hidden"
+    >
+        <div class="userbar">
+            <div>
+                <strong id="usuario-nome"></strong>
+                <span id="usuario-email"></span>
+            </div>
+
+            <span
+                id="usuario-perfil"
+                class="badge"
+            ></span>
+        </div>
+
+        <nav class="tabs">
+            <button
+                class="tab active"
+                data-tab="inicio"
+            >
+                Início
+            </button>
+
+            <button
+                class="tab"
+                data-tab="agendamentos"
+            >
+                Agendamentos
+            </button>
+
+            <button
+                class="tab"
+                data-tab="servicos"
+            >
+                Serviços
+            </button>
+
+            <button
+                class="tab admin-only"
+                data-tab="usuarios"
+            >
+                Usuários
+            </button>
+        </nav>
+
+        <section
+            id="tab-inicio"
+            class="tab-panel"
+        >
+            <div class="panel">
+                <h2>Visão geral</h2>
+
+                <div
+                    id="dashboard-cards"
+                    class="cards"
+                ></div>
+
+                <div
+                    id="cliente-novo-agendamento"
+                    class="cliente-only"
+                >
+                    <h3>Novo agendamento</h3>
+
+                    <form
+                        id="form-agendamento"
+                        class="form-grid"
+                    >
+                        <label>
+                            Serviço
+                            <select
+                                id="agendamento-servico"
+                                required
+                            ></select>
+                        </label>
+
+                        <label>
+                            Profissional
+                            <select
+                                id="agendamento-profissional"
+                                required
+                            ></select>
+                        </label>
+
+                        <label>
+                            Data e hora
+                            <input
+                                id="agendamento-inicio"
+                                type="datetime-local"
+                                required
+                            >
+                        </label>
+
+                        <label class="full">
+                            Observações
+                            <textarea
+                                id="agendamento-observacoes"
+                            ></textarea>
+                        </label>
+
+                        <button
+                            class="btn btn-primary"
+                            type="submit"
+                        >
+                            Agendar
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section
+            id="tab-agendamentos"
+            class="tab-panel hidden"
+        >
+            <div class="panel">
+                <div class="section-title">
+                    <h2>Agendamentos</h2>
+
+                    <button
+                        id="btn-atualizar-agendamentos"
+                        class="btn btn-secondary"
+                        type="button"
+                    >
+                        Atualizar
+                    </button>
+                </div>
+
+                <div
+                    id="lista-agendamentos"
+                    class="list"
+                ></div>
+            </div>
+        </section>
+
+        <section
+            id="tab-servicos"
+            class="tab-panel hidden"
+        >
+            <div class="panel">
+                <h2>Serviços</h2>
+
+                <form
+                    id="form-servico"
+                    class="form-grid admin-only"
+                >
+                    <label>
+                        Nome
+                        <input
+                            id="servico-nome"
+                            required
+                        >
+                    </label>
+
+                    <label>
+                        Duração (min)
+                        <input
+                            id="servico-duracao"
+                            type="number"
+                            min="5"
+                            required
+                        >
+                    </label>
+
+                    <label>
+                        Preço
+                        <input
+                            id="servico-preco"
+                            type="number"
+                            min="0.01"
+                            step="0.01"
+                            required
+                        >
+                    </label>
+
+                    <label class="full">
+                        Descrição
+                        <textarea
+                            id="servico-descricao"
+                        ></textarea>
+                    </label>
+
+                    <button
+                        class="btn btn-primary"
+                        type="submit"
+                    >
+                        Cadastrar serviço
+                    </button>
+                </form>
+
+                <div
+                    id="lista-servicos"
+                    class="list"
+                ></div>
+            </div>
+        </section>
+
+        <section
+            id="tab-usuarios"
+            class="tab-panel hidden admin-only"
+        >
+            <div class="panel">
+                <h2>Usuários</h2>
+
+                <form
+                    id="form-usuario-admin"
+                    class="form-grid"
+                >
+                    <label>
+                        Nome
+                        <input
+                            id="usuario-admin-nome"
+                            required
+                        >
+                    </label>
+
+                    <label>
+                        E-mail
+                        <input
+                            id="usuario-admin-email"
+                            type="email"
+                            required
+                        >
+                    </label>
+
+                    <label>
+                        Senha
+                        <input
+                            id="usuario-admin-senha"
+                            type="password"
+                            minlength="8"
+                            required
+                        >
+                    </label>
+
+                    <label>
+                        Perfil
+                        <select
+                            id="usuario-admin-perfil"
+                        >
+                            <option value="Profissional">
+                                Profissional
+                            </option>
+                            <option value="Cliente">
+                                Cliente
+                            </option>
+                            <option value="Admin">
+                                Admin
+                            </option>
+                        </select>
+                    </label>
+
+                    <button
+                        class="btn btn-primary"
+                        type="submit"
+                    >
+                        Criar usuário
+                    </button>
+                </form>
+
+                <div
+                    id="lista-usuarios"
+                    class="list"
+                ></div>
+            </div>
+        </section>
+
+    </section>
+
+    <div
+        id="mensagem"
+        class="message hidden"
+    ></div>
+
+</main>
+
+<script src="/app.js"></script>
+
+</body>
+</html>
