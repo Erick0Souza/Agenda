@@ -157,6 +157,41 @@ Agenda/
 └── README.md
 ```
 
+## Imagens do projeto
+
+As telas abaixo mostram as principais funcionalidades do sistema (com dados de exemplo).
+
+### Login
+
+![Login](img/login.png)
+
+Acesso ao sistema com autenticação JWT.
+
+### Visão geral
+
+![Visão geral](img/inicio.png)
+
+Painel do administrador com totais de usuários, serviços e agendamentos.
+
+### Agendamentos
+
+![Agendamentos](img/agendamentos.png)
+
+Lista de agendamentos com confirmação, conclusão e cancelamento.
+
+### Serviços
+
+![Serviços](img/servicos.png)
+
+Cadastro de serviços com duração e preço.
+
+### Usuários
+
+![Usuários](img/usuarios.png)
+
+Criação de usuários e ativação/desativação pelo administrador.
+
+
 ## Autor
 
 - Erick Souza
